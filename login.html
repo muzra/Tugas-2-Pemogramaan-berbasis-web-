@@ -1,0 +1,52 @@
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - SITTA</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h1>SITTA - Pemesanan Bahan Ajar</h1>
+</div>
+</header>
+
+
+<main class="container form-page">
+<section aria-labelledby="login-title" class="card">
+<h2 id="login-title">Login</h2>
+
+
+<form id="loginForm" novalidate>
+<label for="email">Email</label>
+<input id="email" type="email" name="email" placeholder="email@contoh.com" required>
+
+
+<label for="password">Password</label>
+<input id="password" type="password" name="password" minlength="6" required>
+
+
+<div class="form-actions">
+<button type="submit" class="btn">Login</button>
+<button type="button" id="btnForgot" class="btn ghost">Lupa Password</button>
+<button type="button" id="btnRegister" class="btn ghost">Daftar</button>
+</div>
+</form>
+</section>
+</main>
+
+
+<!-- Modal: Forgot / Register -->
+<div id="modal" class="modal" aria-hidden="true">
+<div class="modal-content" role="dialog" aria-modal="true">
+<button id="modalClose" class="modal-close" aria-label="Tutup">×</button>
+<div id="modalBody"></div>
+</div>
+</div>
+
+
+<script src="data.js"></script>
+<script src="js/stok-app.js></script>
+</body>
+</html>

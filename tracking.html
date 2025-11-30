@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracking SITTA</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Vue -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+
+<body>
+
+<div id="app" class="page-wrapper">
+
+<h1>Tracking SITTA</h1>
+<a href="dashboard.html" class="btn ghost">Kembali ke Dashboard</a>
+<hr>
+
+<!-- ========================================================= -->
+<!--                TRACKING BAHAN AJAR (BUKU)                -->
+<!-- ========================================================= -->
+<section class="card">
+<h2>Tracking Bahan Ajar</h2>
+
+<label>Masukkan ISBN Buku:</label>
+<input v-model="inputISBN" placeholder="Contoh: 978-001">
+<button class="btn" @click="cariBuku">Cari Buku</button>
+
+<h3>Hasil Tracking Buku:</h3>
+
+<div class="card" v-if="hasilBuku">
+    <p><strong>ISBN:</strong> {{ hasilBuku.isbn }}</p>
+    <p><strong>Judul:</strong> {{ hasilBuku.judul }}</p>
+    <p><strong>Pengarang:</strong> {{ hasilBuku.pengarang }}</p>
+    <p><strong>Stok tersedia:</strong> {{ hasilBuku.stok }}</p>
+</div>
+<p v-if="hasilBuku === null" style="color:red">Data bahan ajar tidak ditemukan.</p>
+
+</section>
+
+<hr>
+
+<!-- ========================================================= -->
+<!--                  TRACKING DELIVERY ORDER                  -->
+<!-- ========================================================= -->
+<section class="card">
+<h2>Tracking Delivery Order</h2>
+
+<label>Masukkan Nomor DO:</label>
+<input v-model="inputDO" placeholder="Contoh: DO2025-001">
+<button class="btn" @click="cariDO">Cari DO</button>
+
+<h3>Hasil Tracking DO:</h3>
+
+<div class="card" v-if="hasilDO">
+    <p><strong>No DO:</strong> {{ hasilDO.nomor }}</p>
+    <p><strong>NIM:</strong> {{ hasilDO.nim }}</p>
+    <p><strong>Nama:</strong> {{ hasilDO.nama }}</p>
+    <p><strong>Ekspedisi:</strong> {{ hasilDO.ekspedisi }}</p>
+    <p><strong>Paket:</strong> {{ hasilDO.paket }}</p>
+    <p><strong>Tanggal:</strong> {{ hasilDO.tanggal }}</p>
+    <p><strong>Total:</strong> Rp{{ hasilDO.total.toLocaleString("id-ID") }}</p>
+
+    <h4>Riwayat Perjalanan:</h4>
+    <ul>
+        <li v-for="r in hasilDO.perjalanan">
+            {{ r.waktu }} — {{ r.keterangan }}
+        </li>
+    </ul>
+</div>
+
+<p v-if="hasilDO === null" style="color:red">Data DO tidak ditemukan.</p>
+
+</section>
+
+<hr>
+
+<!-- ========================================================= -->
+<!--                       FORM TAMBAH DO                      -->
+<!-- ========================================================= -->
+<section class="card">
+<h2>Tambah Delivery Order Baru</h2>
+
+<form @submit.prevent="tambahDO" class="grid-form">
+
+    <label>Nomor DO (Otomatis)</label>
+    <input v-model="form.nomor" disabled>
+
+    <input v-model="form.nim" placeholder="NIM Mahasiswa" required>
+    <input v-model="form.nama" placeholder="Nama Mahasiswa" required>
+
+    <label>Ekspedisi</label>
+    <select v-model="form.ekspedisi" required>
+        <option value="">Pilih Ekspedisi</option>
+        <option value="JNE Regular">JNE Regular</option>
+        <option value="JNE Express">JNE Express</option>
+    </select>
+
+    <label>Paket Bahan Ajar</label>
+    <select v-model="form.paket" required>
+        <option value="">Pilih Paket</option>
+        <option v-for="p in paket" :value="p.kode">
+            {{ p.kode }} — {{ p.nama }}
+        </option>
+    </select>
+
+    <div v-if="detailPaket">
+        <h4>Isi Paket:</h4>
+        <ul>
+            <li v-for="i in detailPaket.isi">{{ i }}</li>
+        </ul>
+        <p><strong>Harga Paket:</strong> Rp{{ detailPaket.harga.toLocaleString("id-ID") }}</p>
+    </div>
+
+    <label>Tanggal Kirim</label>
+    <input type="date" v-model="form.tanggal" required>
+
+    <button class="btn" type="submit">Tambah DO</button>
+
+</form>
+
+</section>
+
+</div>
+
+<!-- APP SCRIPT -->
+<script src="js/tracking-app.js"></script>
+
+</body>
+</html>

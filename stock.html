@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stok Bahan Ajar – SITTA</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Vue.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+
+<body>
+
+<div id="app" class="page-wrapper">
+
+<header class="site-header">
+    <div class="container header-row">
+        <h1>Informasi Stok Bahan Ajar</h1>
+        <a class="btn ghost" href="dashboard.html">Kembali</a>
+    </div>
+</header>
+
+<!-- ========================= FILTERING ========================= -->
+<section class="card">
+    <h2>Filter & Sort</h2>
+
+    <div class="grid-form">
+
+        <!-- Filter UT-Daerah -->
+        <div>
+            <label>Filter Berdasarkan UT-Daerah</label>
+            <select v-model="filterUpbjj">
+                <option value="">Semua</option>
+                <option v-for="u in upbjjList" :key="u">{{ u }}</option>
+            </select>
+        </div>
+
+        <!-- Filter Kategori (muncul jika UPBJJ dipilih) -->
+        <div v-if="filterUpbjj">
+            <label>Filter Berdasarkan Kategori</label>
+            <select v-model="filterKategori">
+                <option value="">Semua</option>
+                <option v-for="k in kategoriList" :key="k">{{ k }}</option>
+            </select>
+        </div>
+
+        <!-- Checkbox Filter -->
+        <label>
+            <input type="checkbox" v-model="filterMenipis"> Stok < Safety
+        </label>
+
+        <label>
+            <input type="checkbox" v-model="filterKosong"> Stok = 0
+        </label>
+
+        <!-- Sort -->
+        <div>
+            <label>Sort By</label>
+            <select v-model="sortBy">
+                <option value="judul">Judul</option>
+                <option value="qty">Stok</option>
+                <option value="harga">Harga</option>
+            </select>
+        </div>
+
+        <!-- Reset -->
+        <button class="btn" @click="resetFilter">Reset Filter</button>
+
+    </div>
+</section>
+
+<!-- ========================= TABLE STOK ========================= -->
+<section class="card">
+<h2>Daftar Stok Bahan Ajar</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Kode MK</th>
+            <th>Judul</th>
+            <th>Kategori</th>
+            <th>UPBJJ</th>
+            <th>Rak</th>
+            <th>Qty</th>
+            <th>Safety</th>
+            <th>Status</th>
+            <th>Catatan</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr v-for="item in hasilFilter" :key="item.kode">
+
+            <td>{{ item.kode }}</td>
+            <td>{{ item.judul }}</td>
+            <td>{{ item.kategori }}</td>
+            <td>{{ item.upbjj }}</td>
+            <td>{{ item.lokasiRak }}</td>
+            <td>{{ item.qty }}</td>
+            <td>{{ item.safety }}</td>
+
+            <!-- Status Warna -->
+            <td>
+                <span v-if="item.qty === 0" class="status kosong">Kosong</span>
+                <span v-else-if="item.qty < item.safety" class="status menipis">Menipis</span>
+                <span v-else class="status aman">Aman</span>
+            </td>
+
+            <!-- Catatan pakai v-html -->
+            <td v-html="item.catatanHTML"></td>
+
+            <td>
+                <button @click="editStok(item)" class="btn small">Edit</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</section>
+
+<!-- ========================= FORM TAMBAH ========================= -->
+<section class="card">
+<h2>Tambah Bahan Ajar Baru</h2>
+
+<form @submit.prevent="tambahData" class="grid-form">
+
+    <input v-model="form.kode" placeholder="Kode MK" required>
+    <input v-model="form.judul" placeholder="Judul Mata Kuliah" required>
+
+    <select v-model="form.kategori" required>
+        <option value="">Pilih Kategori</option>
+        <option v-for="k in kategoriList">{{ k }}</option>
+    </select>
+
+    <select v-model="form.upbjj" required>
+        <option value="">Pilih UT-Daerah</option>
+        <option v-for="u in upbjjList">{{ u }}</option>
+    </select>
+
+    <input v-model="form.lokasiRak" placeholder="Lokasi Rak (misal R1-A3)" required>
+
+    <input type="number" v-model.number="form.qty" min="0" placeholder="Jumlah Stok" required>
+    <input type="number" v-model.number="form.safety" min="0" placeholder="Safety Stock" required>
+
+    <textarea v-model="form.catatanHTML" placeholder="Catatan (boleh HTML)"></textarea>
+
+    <button class="btn" type="submit">Tambah Data</button>
+
+</form>
+</section>
+
+</div> <!-- /#app -->
+
+<!-- Vue Script -->
+<script src="js/stok-app.js"></script>
+
+</body>
+</html>
